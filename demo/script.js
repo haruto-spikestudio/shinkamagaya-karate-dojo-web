@@ -74,7 +74,17 @@ if (menu && toggle) {
   close.className = 'menu-close';
   close.textContent = '閉じる ×';
   menu.prepend(close);
+  // Isolate siblings along the path to the drawer, never the drawer's ancestors.
+  const background = [];
+  for (let node = menu; node !== document.body; node = node.parentElement) {
+    [...node.parentElement.children].forEach(sibling => {
+      if (sibling !== node && sibling !== backdrop) background.push(sibling);
+    });
+  }
+  let previousInert = [];
   const closeMenu = (restoreFocus = false) => {
+    previousInert.forEach(([element, wasInert]) => { element.inert = wasInert; });
+    previousInert = [];
     toggle.setAttribute('aria-expanded', 'false');
     menu.classList.remove('is-open');
     document.documentElement.classList.remove('menu-open');
@@ -88,6 +98,8 @@ if (menu && toggle) {
     menu.classList.add('is-open');
     document.documentElement.classList.add('menu-open');
     backdrop.hidden = false;
+    previousInert = background.map(element => [element, element.inert]);
+    background.forEach(element => { element.inert = true; });
     close.focus();
   });
   close.addEventListener('click', () => closeMenu(true));
@@ -97,14 +109,23 @@ if (menu && toggle) {
     if (event.key === 'Escape' && !notice.open) { event.preventDefault(); closeMenu(true); }
     if (event.key === 'Tab') {
       const items = [close, ...menu.querySelectorAll('a[href]')];
-      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus(); }
+      if (!items.includes(document.activeElement)) { event.preventDefault(); (event.shiftKey ? items[items.length - 1] : items[0]).focus(); }
+      else if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus(); }
       else if (!event.shiftKey && document.activeElement === items[items.length - 1]) { event.preventDefault(); items[0].focus(); }
     }
   });
   menu.addEventListener('click', event => {
-    if (mobile.matches && event.target.closest('a')) closeMenu();
+    const link = event.target.closest('a');
+    if (mobile.matches && link) {
+      const destination = new URL(link.href, location.href);
+      closeMenu(destination.origin === location.origin && destination.pathname === location.pathname);
+    }
   });
-  mobile.addEventListener('change', () => closeMenu());
+  mobile.addEventListener('change', () => {
+    const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+    closeMenu();
+    if (wasOpen && !mobile.matches) menu.querySelector('a[href]').focus();
+  });
 }
 
 // The original 31 daily records remain available if JavaScript is disabled.

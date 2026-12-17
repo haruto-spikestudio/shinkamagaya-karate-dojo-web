@@ -301,3 +301,5 @@ body{background:#faf9f5;color:#172f48}
  .intro-copy .intro-actions .primary{width:auto;min-width:0;flex:1}
  .intro-actions .intro-map{margin:0;flex:none}
 }
+
+@media(max-width:359px){.intro-line-end{white-space:nowrap}}
