@@ -68,3 +68,69 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .map-snapshot .snapshot{min-width:0}
 
 .practice-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:24px 18px}.practice-photo{margin:0;min-width:0}.practice-photo-crop{position:relative;overflow:hidden;aspect-ratio:226/169;background:#eef3f7}.practice-photo-crop img{position:absolute;max-width:none;width:752.21239%;height:auto;left:var(--photo-left);top:var(--photo-top)}.practice-photo figcaption{padding-top:8px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}@media(max-width:760px){.practice-photos{grid-template-columns:1fr}.practice-photo figcaption{font-size:14px}}
+
+/* Information-first polish: quiet surfaces and a consistent navy hierarchy. */
+body{line-height:1.7;line-break:strict}
+.intro-copy,.content-section p,.content-section li{line-height:1.8}
+.hero{background:#f7f8f6;color:#17365e;border-bottom:1px solid #d9e3eb}
+.hero-bottom{min-height:0;padding:20px 0;color:#526575}
+.hero-bottom span:first-child{color:#17365e;font-size:24px;letter-spacing:0}
+.hero-bottom span:last-child{color:#526575;letter-spacing:0}
+.section-nav{gap:8px 16px;border-bottom:1px solid #d9e3eb;padding-bottom:8px}
+.section-nav a{background:transparent;color:#17365e;padding:0 4px;font-size:14px}
+.schedule-card h4{color:#17365e;font-size:18px;font-variant-numeric:tabular-nums}
+.schedule-card dl div{display:grid;grid-template-columns:minmax(100px, 35%) 1fr;gap:12px}
+.schedule-card dt{font-size:14px;color:#34475c}
+.schedule-card dd{font-size:15px}
+@media(max-width:760px){
+ .demo-notice{padding:4px 16px;line-height:1.4;letter-spacing:0}
+ .header-inner{min-height:68px;gap:4px}
+ .brand{min-width:0;gap:8px;flex:1}
+ .brand-mark{width:32px;height:32px;font-size:19px}
+ .brand small{font-size:9px;letter-spacing:0;white-space:nowrap}
+ .brand strong{font-size:clamp(13px,4vw,17px);letter-spacing:0;white-space:nowrap}
+ .header-actions .contact-button{min-height:44px;padding:4px 5px;font-size:11px;gap:2px;line-height:1.4}
+ .header-actions .contact-button span{font-size:13px}
+ .menu-ready .menu-toggle{width:48px;height:48px;min-height:48px;flex:none;margin:0;padding:2px;display:flex;flex-direction:column-reverse;justify-content:center;gap:0;font-size:10px;line-height:1.2}
+ .menu-toggle span{font-size:18px;line-height:1}
+ .menu-ready .nav-inner{width:calc(100% - 36px)}
+ .hero-bottom{min-height:0;padding:12px 0}
+ .hero-bottom span:first-child{font-size:18px;line-height:1.4}
+ .hero-bottom span:last-child{font-size:11px;margin-top:0;line-height:1.5}
+ .intro{padding-top:24px;padding-bottom:40px}
+ .intro .section-line{margin-bottom:8px}
+ .intro-kicker{margin:0;font-size:11px;letter-spacing:0}
+ .intro h1{font-size:21px;line-height:1.5;letter-spacing:0;margin:8px 0 0;text-wrap:balance}
+ .intro .note{margin:4px 0;font-size:12px}
+ .intro-copy{padding-top:8px;font-size:15px;line-height:1.8}
+ .intro-copy p{margin-bottom:12px}
+ .intro-copy .primary{margin-top:4px;min-height:48px;padding:10px 16px;box-shadow:none}
+ .page-heading{padding:16px 0 20px;background:#f4f6f6}
+ .page-heading p{margin-bottom:4px}
+ .page-heading h1{font-size:28px}
+ .page-content{padding-top:8px}
+ .section-nav{display:flex;gap:0 12px}
+ .section-nav a{width:auto;min-height:44px;line-height:1.4;font-size:13px}
+ .content-section{padding:20px 0 32px}
+ .content-section h2{font-size:21px;margin-bottom:16px;padding-bottom:8px}
+ .content-section h3{margin:20px 0 8px}
+ .content-section p,.content-section li{line-height:1.7}
+ .content-section p{margin-bottom:12px}
+ .schedule-grid{gap:12px;margin:12px 0 24px}
+ .schedule-card{padding:16px}
+ .schedule-card h4{margin-bottom:8px}
+ .schedule-card dl div{padding:6px 0;grid-template-columns:minmax(100px,35%) 1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){
+ .demo-notice{padding-inline:4px}
+ .brand > span:last-child{min-width:0}
+ .brand small{white-space:normal;line-height:1.25}
+ .brand strong{font-size:clamp(13px,4vw,17px)}
+ .header-actions .contact-button{width:72px;justify-content:center;white-space:nowrap}
+ .header-actions .contact-button span{display:none}
+ .schedule-card dl div{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+}
+.primary{background:#17365e}
+.primary:hover{background:#102a49}
+.primary:active{background:#0b1e34}
