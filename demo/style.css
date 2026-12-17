@@ -165,3 +165,5 @@ body{line-height:1.7;line-break:strict}
 @media(max-width:760px){.weekly-jump{top:12px}.monthly-grid .schedule-card{padding:12px 4px}.monthly-grid .schedule-card h4{margin-bottom:4px}}
 
 .short-label{white-space:nowrap}
+
+@media(max-width:760px){#classes .schedule-card dl div{display:block}#classes .schedule-card dd{overflow-wrap:normal;line-break:strict}}
