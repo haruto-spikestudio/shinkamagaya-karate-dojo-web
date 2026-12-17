@@ -222,3 +222,46 @@ body{background:#faf9f5;color:#172f48}
  .monthly-grid .standard-field{min-width:0}
  .monthly-grid .wide-field{grid-column:1/-1}
 }
+
+/* 休み・行事を値で区別し、空欄日は低く保つ。 */
+.monthly-grid .yearend-original{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.monthly-grid .schedule-card .wide-field dt{color:#4b6070;font-weight:400}
+.monthly-grid .schedule-card .yearend-rest dd{color:#803d34;font-weight:700}
+.monthly-grid .schedule-card .event-field dd{font-weight:700}
+.monthly-grid .schedule-card.no-details{padding-top:6px;padding-bottom:6px}
+@media(min-width:360px) and (max-width:760px){
+ .monthly-grid .schedule-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+ .monthly-grid .schedule-card .standard-field{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px}
+ .monthly-grid .schedule-card .ladies-field{grid-column:1/-1;grid-template-columns:max-content minmax(0,1fr);gap:8px}
+ .monthly-grid .schedule-card .wide-field{grid-column:1/-1}
+}
+@media(min-width:761px){.monthly-grid .standard-field dt{min-width:0}}
+
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,1fr);gap:24px;align-items:start}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #9aadb9;border-left:1px solid #9aadb9}
+.calendar-weekday{text-align:center;font-weight:700;padding:6px 0;border-right:1px solid #9aadb9;border-bottom:1px solid #9aadb9}
+.calendar-day{min-width:0;min-height:58px;padding:4px 2px;border:0;border-right:1px solid #9aadb9;border-bottom:1px solid #9aadb9;background:#fff;color:#17365e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2;font-weight:700}
+.calendar-day[aria-pressed="true"]{background:#17365e;color:#fff;box-shadow:inset 0 0 0 2px #d69e45}
+.calendar-status{font-size:10px;font-weight:400;overflow-wrap:anywhere}
+.calendar-detail{margin:0;border-top:2px solid #17365e}
+.calendar-detail .schedule-card[hidden]{display:none}
+.calendar-detail .schedule-card{display:block;padding:16px}
+.calendar-detail .schedule-card h4{margin-bottom:12px}
+.calendar-detail .date-number,.calendar-detail .date-week{display:inline}
+.calendar-detail .schedule-card dl{display:block}
+.calendar-detail .schedule-card dl .standard-field{display:flex!important;margin:0 0 8px}
+.calendar-detail .schedule-card .wide-field{margin:8px 0}
+.week-scroll{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #c9d9d6}
+.week-grid{display:grid;grid-template-columns:repeat(7,160px);gap:0;width:max-content;margin:0}
+.week-grid .schedule-card{border:0;border-right:1px solid #c9d9d6;min-height:120px}
+.week-scroll:focus-visible{outline:3px solid #17415c;outline-offset:3px}
+@media(max-width:760px){.calendar-layout{display:block}.calendar-detail{margin-top:16px}.calendar-day{min-height:48px}.calendar-status{font-size:9px}.calendar-detail .schedule-card{padding:12px}}
+
+.header{background:#17365e;color:#fff}.brand,.header-actions{color:#fff}.brand-mark{background:#fff;color:#17365e}.header-actions .contact-button{color:#fff;border-color:#bccbd8}.header-actions .contact-button:hover{background:#e8f0ee;color:#17365e}.nav{background:#102a49;color:#fff}.nav a[aria-current]{box-shadow:inset 0 -4px #e6b75f}.menu-ready .nav a{border-color:#617287}.menu-ready .nav a:active{background:#264665}.nav a:focus-visible,.header a:focus-visible{outline-color:#f2b84d;box-shadow:none}
+.organization dl{margin:0;padding:16px;background:#f4f1e9}.organization dt{font-weight:700}.organization dd{margin:4px 0}.org-instructors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.branch-profile{border-left:4px solid #d2a457;padding:16px;background:#f4f1e9}.branch-profile ul{margin:0;padding-left:1.5em}.branch-profile li{overflow-wrap:anywhere}.branch-profile p{margin-bottom:8px}
+#contact-fields{border:0;padding:0;margin:0}#contact-fields label{display:block;font-weight:700;margin:16px 0}#contact-fields input,#contact-fields textarea{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px;font:inherit;border:1px solid #6f8790;background:#fff}#contact-review dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}#contact-review dt{font-weight:700}
+@media(max-width:760px){.org-instructors{grid-template-columns:1fr}.header-actions .contact-button{display:inline-flex;align-items:center}.menu-ready .menu-toggle{background:#fff;color:#17365e}.header-actions .contact-button:hover{color:#17365e}}
+
+.calendar-status{font-size:11px}.calendar-legend{font-size:12px!important;line-height:1.5!important;margin:0 0 8px!important}.result-event{padding:12px 0;border-bottom:1px solid #c9d9d6}.result-event h4{font-size:17px;line-height:1.6;margin:0;color:#17365e}.result-event ul{padding-left:1.5em;margin:8px 0}.result-event li{overflow-wrap:anywhere}
+
+.result-years span{display:inline-block;white-space:nowrap;margin-right:0.8em}

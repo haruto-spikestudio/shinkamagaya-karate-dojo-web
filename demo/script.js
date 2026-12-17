@@ -58,3 +58,61 @@ if (menu && toggle) {
   });
   mobile.addEventListener('change', () => closeMenu());
 }
+
+// The original 31 daily records remain available if JavaScript is disabled.
+const calendarRoot = document.querySelector('#calendar-root');
+const monthDetails = document.querySelector('#monthly-details');
+if (calendarRoot && monthDetails) {
+  const days = [...monthDetails.querySelectorAll(':scope > article')];
+  if (days.length === 31) {
+    const names = ['日', '月', '火', '水', '木', '金', '土'];
+    const grid = document.createElement('div');
+    grid.className = 'calendar-grid';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', '令和8年12月の日付を選択');
+    names.forEach(name => { const label = document.createElement('span'); label.className = 'calendar-weekday'; label.textContent = name; label.setAttribute('aria-hidden', 'true'); grid.append(label); });
+    const initialDay = names.indexOf(days[0].querySelector('.date-week').textContent.replace(/[（）]/g, ''));
+    for (let n = 0; n < initialDay; n++) { const blank = document.createElement('span'); blank.setAttribute('aria-hidden', 'true'); grid.append(blank); }
+    const buttons = days.map((day, index) => {
+      const statuses = [];
+      if (day.querySelector('.time-value') && !day.querySelector('.yearend-rest')) statuses.push('予定');
+      if (day.querySelector('.is-rest, .yearend-rest')) statuses.push('休み');
+      if (day.querySelector('.event-field')) statuses.push('備考');
+      if (day.querySelector('.empty-summary')) statuses.push('空欄');
+      const label = statuses.length ? statuses.join('・') : '原表を確認';
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'calendar-day';
+      button.setAttribute('aria-label', day.querySelector('h4').textContent + ' ' + label);
+      button.setAttribute('aria-controls', 'monthly-details');
+      const number = document.createElement('span'); number.textContent = String(index + 1);
+      const state = document.createElement('span'); state.className = 'calendar-status'; state.textContent = statuses.length > 1 ? statuses.map(value => ({'予定':'予', '休み':'休', '備考':'備'})[value]).join('・') : label;
+      state.setAttribute('aria-hidden', 'true'); button.append(number, state);
+      button.addEventListener('click', () => select(index));
+      button.addEventListener('keydown', event => {
+        const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7}[event.key];
+        if (delta !== undefined && buttons[index + delta]) { event.preventDefault(); buttons[index + delta].focus(); }
+      });
+      grid.append(button); return button;
+    });
+    function select(index) {
+      days.forEach((day, i) => { day.hidden = i !== index; buttons[i].setAttribute('aria-pressed', String(i === index)); });
+    }
+    const legend = document.createElement('p'); legend.className = 'calendar-legend'; legend.textContent = '予：予定　休：休み　備：備考　空欄：原表に記載なし'; calendarRoot.append(legend, grid); calendarRoot.hidden = false;
+    monthDetails.setAttribute('aria-live', 'polite');
+    monthDetails.classList.add('calendar-detail');
+    select(0);
+  }
+}
+
+const contactConfirm = document.querySelector('#contact-confirm');
+if (contactConfirm) {
+  const fields = document.querySelector('#contact-fields');
+  const review = document.querySelector('#contact-review');
+  const inputs = ['name', 'email', 'message'].map(name => document.querySelector('#contact-' + name));
+  contactConfirm.addEventListener('click', () => {
+    if (!inputs.every(input => input.reportValidity())) return;
+    ['name', 'email', 'message'].forEach((name, i) => { document.querySelector('#review-' + name).textContent = inputs[i].value; });
+    fields.hidden = true; review.hidden = false; document.querySelector('#contact-back').focus();
+  });
+  document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
+}
