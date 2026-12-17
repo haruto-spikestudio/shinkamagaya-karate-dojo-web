@@ -42,3 +42,15 @@ a:hover,button:hover{text-decoration-thickness:2px}
 .primary:active{background:#102f43;box-shadow:none}
 .link-grid a:active,.nav a:active{background:#dce9e7}
 .intro-contact:active,.event-actions a:active{color:#123e59}
+
+/* Keep the focus indicator visible on light and dark surfaces. */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.snapshot-scroll:focus-visible{outline:3px solid #17415c;outline-offset:3px;box-shadow:0 0 0 7px #fff}
+.header-actions .contact-button:hover{background:#e8f0ee;border-color:#215579}
+.header-actions .contact-button:active{background:#c9dedb;border-color:#123e59}
+.footer-links a:hover,.footer-links button:hover{text-decoration:underline}
+.footer-links a:active,.footer-links button:active{color:#b9dded}
+.scroll-hint{display:none}
+@media(max-width:760px){
+ .admission-form label,.admission-form label:has(em){padding:14px 12px}
+ .scroll-hint{display:block;color:#263f4c;font-size:13px}
+}
