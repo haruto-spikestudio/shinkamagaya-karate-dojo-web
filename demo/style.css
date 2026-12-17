@@ -251,7 +251,7 @@ body{background:#faf9f5;color:#172f48}
 .calendar-detail .schedule-card dl{display:block}
 .calendar-detail .schedule-card dl .standard-field{display:flex!important;margin:0 0 8px}
 .calendar-detail .schedule-card .wide-field{margin:8px 0}
-.week-scroll{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #c9d9d6}
+.week-scroll{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #c9d9d6;margin-bottom:12px}
 .week-grid{display:grid;grid-template-columns:repeat(7,160px);gap:0;width:max-content;margin:0}
 .week-grid .schedule-card{border:0;border-right:1px solid #c9d9d6;min-height:120px}
 .week-scroll:focus-visible{outline:3px solid #17415c;outline-offset:3px}
