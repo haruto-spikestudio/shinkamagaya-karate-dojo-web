@@ -31,3 +31,30 @@ if (admissionForm) admissionForm.addEventListener('submit', event => {
   notice.querySelector('p').textContent = 'このデモでは、申し込みを送信できません。';
   notice.showModal();
 });
+
+const menu = document.querySelector('#main-menu');
+const toggle = document.querySelector('.menu-toggle');
+if (menu && toggle) {
+  const mobile = matchMedia('(max-width: 760px)');
+  const closeMenu = (restoreFocus = false) => {
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
+    if (restoreFocus) toggle.focus();
+  };
+  document.documentElement.classList.add('menu-ready');
+  toggle.addEventListener('click', () => {
+    const opening = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(opening));
+    menu.classList.toggle('is-open', opening);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      closeMenu(true);
+    }
+  });
+  menu.addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('a')) closeMenu();
+  });
+  mobile.addEventListener('change', () => closeMenu());
+}

@@ -54,3 +54,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .admission-form label,.admission-form label:has(em){padding:14px 12px}
 }
 .scroll-hint{color:#263f4c;font-size:13px}
+
+.intro-map{display:inline-flex;align-items:center;min-height:48px;margin:10px 0 0 20px;color:#205b78;text-decoration:underline;font-weight:700}.section-nav{display:flex;flex-wrap:wrap;gap:12px}.section-nav a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;background:#e8f0ee;text-decoration:underline}.schedule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:20px 0 28px}.schedule-card{border:1px solid #c9d9d6;padding:16px;background:#fff}.schedule-card h3,.schedule-card h4{margin:0 0 12px;color:#17415c}.schedule-card dl{margin:0}.schedule-card dl div{border-top:1px solid #d9e3eb;padding:8px 0}.schedule-card dt{font-weight:700;color:#17415c}.schedule-card dd{margin:0;overflow-wrap:anywhere}.schedule-card p{margin:0}.content-section summary{cursor:pointer;min-height:48px;padding:10px;background:#e8f0ee;font-weight:700}summary:focus-visible{outline:3px solid #17415c;outline-offset:3px}@media(max-width:760px){.intro-map{display:flex;margin-left:0}.section-nav{display:grid}.section-nav a{width:100%}}
+
+.menu-toggle{display:none}
+@media(max-width:760px){
+ .menu-ready .menu-toggle{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 36px);min-height:48px;margin:0 auto 8px;padding:8px 12px;background:#fff;color:#17415c;border:1px solid #9dafb5;font-weight:700}
+ .menu-ready .nav:not(.is-open){display:none}
+ .menu-ready .nav-inner{display:grid;grid-template-columns:1fr}
+ .menu-ready .nav a{justify-content:flex-start;text-align:left;padding:10px 12px;border-top:1px solid #d9e3eb;font-size:14px}
+}
+
+.map-snapshot .snapshot{min-width:0}
