@@ -134,3 +134,34 @@ body{line-height:1.7;line-break:strict}
 .primary{background:#17365e}
 .primary:hover{background:#102a49}
 .primary:active{background:#0b1e34}
+
+/* Keep in-text links visible and Japanese heading phrases intact. */
+.content-section p a{color:#17365e;text-decoration:underline;text-underline-offset:0.16em;text-decoration-thickness:1px}
+.intro-phrase{display:inline-block}
+.note,.topic-row time{color:#4b6070}
+@media(min-width:761px){.intro-copy .intro-map+p{margin-top:30px}}
+@media(max-width:760px){.brand small{font-size:10px}.menu-ready .menu-toggle{font-size:11px}}
+@media(max-width:760px){.intro h1{font-size:19px}.menu-ready .menu-toggle{white-space:nowrap}}
+
+.branch-name{white-space:nowrap}
+
+/* 日付順の一覧では空欄を視覚的に省略し、読み上げには各項目を残す。 */
+#schedule{position:relative}
+.weekly-jump{position:absolute;right:0;top:20px;min-height:44px;display:inline-flex;align-items:center;color:#17365e;text-decoration:underline;font-size:13px;line-height:1.4}
+#schedule h2{padding-right:160px}
+.monthly-grid{display:block;border-top:1px solid #bdcdd5}
+.monthly-grid .schedule-card{padding:16px 4px;border:0;border-bottom:1px solid #bdcdd5;background:transparent}
+.monthly-grid .schedule-card h4{margin:0 0 8px;font-size:18px;line-height:1.4;white-space:nowrap}
+.monthly-grid .schedule-card dl{display:flex;flex-wrap:wrap;gap:4px 20px}
+.monthly-grid .schedule-card dl div{display:flex;align-items:baseline;gap:8px;border:0;padding:0;min-width:0}
+.monthly-grid .schedule-card dt,.monthly-grid .schedule-card dd{font-size:14px;line-height:1.7}
+.monthly-grid .standard-field dt{white-space:nowrap}
+.monthly-grid .schedule-card .wide-field{display:block;flex-basis:100%}
+.monthly-grid .wide-field dt{margin-bottom:2px}
+.monthly-grid .wide-field dd{overflow-wrap:normal;word-break:normal;line-break:strict}
+.monthly-grid .schedule-card .empty-field{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.monthly-grid .empty-summary{margin:0;font-size:14px;color:#4b6070}
+.time-value{white-space:nowrap}
+@media(max-width:760px){.weekly-jump{top:12px}.monthly-grid .schedule-card{padding:12px 4px}.monthly-grid .schedule-card h4{margin-bottom:4px}}
+
+.short-label{white-space:nowrap}
