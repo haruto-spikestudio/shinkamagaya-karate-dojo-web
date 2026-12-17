@@ -48,7 +48,7 @@ if (menu && toggle) {
     menu.classList.toggle('is-open', opening);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
+    if (event.key === 'Escape' && !notice.open && mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
       event.preventDefault();
       closeMenu(true);
     }

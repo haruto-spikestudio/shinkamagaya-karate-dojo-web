@@ -66,3 +66,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 
 .map-snapshot .snapshot{min-width:0}
+
+.practice-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:24px 18px}.practice-photo{margin:0;min-width:0}.practice-photo-crop{position:relative;overflow:hidden;aspect-ratio:226/169;background:#eef3f7}.practice-photo-crop img{position:absolute;max-width:none;width:752.21239%;height:auto;left:var(--photo-left);top:var(--photo-top)}.practice-photo figcaption{padding-top:8px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}@media(max-width:760px){.practice-photos{grid-template-columns:1fr}.practice-photo figcaption{font-size:14px}}
