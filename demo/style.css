@@ -269,3 +269,8 @@ body{background:#faf9f5;color:#172f48}
 /* Preserve the original address map and improve reading at all widths. */
 .embedded-map{display:block;width:100%;height:clamp(300px,42vw,480px);border:0}.map-link{text-decoration:underline;color:#17425e}.page-heading p{color:#344b60}.event-actions a.primary{color:#fff;text-decoration:none;justify-content:center;padding:15px 23px}.event-actions a.primary:active{color:#fff}
 @media(min-width:761px){.week-grid{width:100%;grid-template-columns:repeat(7,minmax(0,1fr))}.week-grid .schedule-card{min-width:0;overflow-wrap:anywhere}}
+
+/* Keep short weekly labels together while fitting all seven days on desktop. */
+.week-grid .short-label{display:inline-block;white-space:nowrap}
+@media(min-width:761px){.week-grid .schedule-card{padding:12px 6px}html:not(.menu-ready) .week-scroll-hint{display:none}}
+@media(min-width:761px) and (max-width:900px){.week-grid .schedule-card{padding:12px 4px}.week-grid .schedule-card p{font-size:12px}}

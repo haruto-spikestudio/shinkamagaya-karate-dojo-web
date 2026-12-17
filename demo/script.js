@@ -25,6 +25,19 @@ if (scheduleScroll && scheduleHint) {
   else window.addEventListener('resize', updateScheduleHint);
   updateScheduleHint();
 }
+const weekScroll = document.querySelector('.week-scroll');
+const weekHint = document.querySelector('#week-scroll-hint');
+if (weekScroll && weekHint) {
+  const updateWeekHint = () => {
+    const canScroll = weekScroll.scrollWidth > weekScroll.clientWidth;
+    weekHint.hidden = !canScroll;
+    if (canScroll) weekScroll.setAttribute('aria-describedby', 'week-scroll-hint');
+    else weekScroll.removeAttribute('aria-describedby');
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(updateWeekHint).observe(weekScroll);
+  else window.addEventListener('resize', updateWeekHint);
+  updateWeekHint();
+}
 const admissionForm = document.querySelector('#admission-form');
 if (admissionForm) admissionForm.addEventListener('submit', event => {
   event.preventDefault();
