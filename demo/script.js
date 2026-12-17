@@ -25,18 +25,34 @@ if (scheduleScroll && scheduleHint) {
   else window.addEventListener('resize', updateScheduleHint);
   updateScheduleHint();
 }
+// Use the same weekday cards for the desktop grid and the mobile selector.
 const weekScroll = document.querySelector('.week-scroll');
-const weekHint = document.querySelector('#week-scroll-hint');
-if (weekScroll && weekHint) {
-  const updateWeekHint = () => {
-    const canScroll = weekScroll.scrollWidth > weekScroll.clientWidth;
-    weekHint.hidden = !canScroll;
-    if (canScroll) weekScroll.setAttribute('aria-describedby', 'week-scroll-hint');
-    else weekScroll.removeAttribute('aria-describedby');
-  };
-  if ('ResizeObserver' in window) new ResizeObserver(updateWeekHint).observe(weekScroll);
-  else window.addEventListener('resize', updateWeekHint);
-  updateWeekHint();
+if (weekScroll) {
+  const cards = [...weekScroll.querySelectorAll('.week-grid > article')];
+  const selector = document.createElement('div');
+  selector.className = 'week-selector';
+  selector.setAttribute('role', 'group');
+  selector.setAttribute('aria-label', '曜日を選択');
+  const buttons = cards.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('h4').textContent;
+    button.setAttribute('aria-controls', 'weekday-' + index);
+    card.id = 'weekday-' + index;
+    button.addEventListener('click', () => select(index));
+    selector.append(button);
+    return button;
+  });
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    cards.forEach((card, i) => card.classList.toggle('week-selected', i === index));
+  }
+  select(0);
+  weekScroll.before(selector);
+  weekScroll.classList.add('week-enhanced');
+  weekScroll.removeAttribute('tabindex');
+  const hint = document.querySelector('#week-scroll-hint');
+  if (hint) hint.hidden = true;
 }
 const admissionForm = document.querySelector('#admission-form');
 if (admissionForm) admissionForm.addEventListener('submit', event => {
@@ -49,21 +65,40 @@ const menu = document.querySelector('#main-menu');
 const toggle = document.querySelector('.menu-toggle');
 if (menu && toggle) {
   const mobile = matchMedia('(max-width: 760px)');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'menu-backdrop';
+  backdrop.hidden = true;
+  document.body.append(backdrop);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'menu-close';
+  close.textContent = '閉じる ×';
+  menu.prepend(close);
   const closeMenu = (restoreFocus = false) => {
     toggle.setAttribute('aria-expanded', 'false');
     menu.classList.remove('is-open');
-    if (restoreFocus) toggle.focus();
+    document.documentElement.classList.remove('menu-open');
+    backdrop.hidden = true;
+    if (restoreFocus && mobile.matches) toggle.focus();
   };
   document.documentElement.classList.add('menu-ready');
   toggle.addEventListener('click', () => {
-    const opening = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(opening));
-    menu.classList.toggle('is-open', opening);
+    if (toggle.getAttribute('aria-expanded') === 'true') return closeMenu(true);
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.classList.add('is-open');
+    document.documentElement.classList.add('menu-open');
+    backdrop.hidden = false;
+    close.focus();
   });
+  close.addEventListener('click', () => closeMenu(true));
+  backdrop.addEventListener('click', () => closeMenu(true));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !notice.open && mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
-      event.preventDefault();
-      closeMenu(true);
+    if (!mobile.matches || toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (event.key === 'Escape' && !notice.open) { event.preventDefault(); closeMenu(true); }
+    if (event.key === 'Tab') {
+      const items = [close, ...menu.querySelectorAll('a[href]')];
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus(); }
+      else if (!event.shiftKey && document.activeElement === items[items.length - 1]) { event.preventDefault(); items[0].focus(); }
     }
   });
   menu.addEventListener('click', event => {
