@@ -237,7 +237,7 @@ body{background:#faf9f5;color:#172f48}
 }
 @media(min-width:761px){.monthly-grid .standard-field dt{min-width:0}}
 
-.calendar-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,1fr);gap:24px;align-items:start}
+.calendar-layout.calendar-active{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,1fr);gap:24px;align-items:start}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #9aadb9;border-left:1px solid #9aadb9}
 .calendar-weekday{text-align:center;font-weight:700;padding:6px 0;border-right:1px solid #9aadb9;border-bottom:1px solid #9aadb9}
 .calendar-day{min-width:0;min-height:58px;padding:4px 2px;border:0;border-right:1px solid #9aadb9;border-bottom:1px solid #9aadb9;background:#fff;color:#17365e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2;font-weight:700}
@@ -255,7 +255,7 @@ body{background:#faf9f5;color:#172f48}
 .week-grid{display:grid;grid-template-columns:repeat(7,160px);gap:0;width:max-content;margin:0}
 .week-grid .schedule-card{border:0;border-right:1px solid #c9d9d6;min-height:120px}
 .week-scroll:focus-visible{outline:3px solid #17415c;outline-offset:3px}
-@media(max-width:760px){.calendar-layout{display:block}.calendar-detail{margin-top:16px}.calendar-day{min-height:48px}.calendar-status{font-size:9px}.calendar-detail .schedule-card{padding:12px}}
+@media(max-width:760px){.calendar-layout.calendar-active{display:block}.calendar-detail{margin-top:16px}.calendar-day{min-height:48px}.calendar-status{font-size:9px}.calendar-detail .schedule-card{padding:12px}}
 
 .header{background:#17365e;color:#fff}.brand,.header-actions{color:#fff}.brand-mark{background:#fff;color:#17365e}.header-actions .contact-button{color:#fff;border-color:#bccbd8}.header-actions .contact-button:hover{background:#e8f0ee;color:#17365e}.nav{background:#102a49;color:#fff}.nav a[aria-current]{box-shadow:inset 0 -4px #e6b75f}.menu-ready .nav a{border-color:#617287}.menu-ready .nav a:active{background:#264665}.nav a:focus-visible,.header a:focus-visible{outline-color:#f2b84d;box-shadow:none}
 .organization dl{margin:0;padding:16px;background:#f4f1e9}.organization dt{font-weight:700}.organization dd{margin:4px 0}.org-instructors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.branch-profile{border-left:4px solid #d2a457;padding:16px;background:#f4f1e9}.branch-profile ul{margin:0;padding-left:1.5em}.branch-profile li{overflow-wrap:anywhere}.branch-profile p{margin-bottom:8px}
@@ -265,3 +265,7 @@ body{background:#faf9f5;color:#172f48}
 .calendar-status{font-size:11px}.calendar-legend{font-size:12px!important;line-height:1.5!important;margin:0 0 8px!important}.result-event{padding:12px 0;border-bottom:1px solid #c9d9d6}.result-event h4{font-size:17px;line-height:1.6;margin:0;color:#17365e}.result-event ul{padding-left:1.5em;margin:8px 0}.result-event li{overflow-wrap:anywhere}
 
 .result-years span{display:inline-block;white-space:nowrap;margin-right:0.8em}
+
+/* Preserve the original address map and improve reading at all widths. */
+.embedded-map{display:block;width:100%;height:clamp(300px,42vw,480px);border:0}.map-link{text-decoration:underline;color:#17425e}.page-heading p{color:#344b60}.event-actions a.primary{color:#fff;text-decoration:none;justify-content:center;padding:15px 23px}.event-actions a.primary:active{color:#fff}
+@media(min-width:761px){.week-grid{width:100%;grid-template-columns:repeat(7,minmax(0,1fr))}.week-grid .schedule-card{min-width:0;overflow-wrap:anywhere}}

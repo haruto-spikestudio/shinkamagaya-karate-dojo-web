@@ -77,7 +77,8 @@ if (calendarRoot && monthDetails) {
       const statuses = [];
       if (day.querySelector('.time-value') && !day.querySelector('.yearend-rest')) statuses.push('予定');
       if (day.querySelector('.is-rest, .yearend-rest')) statuses.push('休み');
-      if (day.querySelector('.event-field')) statuses.push('備考');
+      if ([...day.querySelectorAll('.event-field dt')].some(dt => dt.textContent.trim() === '備考')) statuses.push('備考');
+      if ([...day.querySelectorAll('.event-field dt')].some(dt => dt.textContent.trim() !== '備考')) statuses.push('行事');
       if (day.querySelector('.empty-summary')) statuses.push('空欄');
       const label = statuses.length ? statuses.join('・') : '原表を確認';
       const button = document.createElement('button');
@@ -85,7 +86,7 @@ if (calendarRoot && monthDetails) {
       button.setAttribute('aria-label', day.querySelector('h4').textContent + ' ' + label);
       button.setAttribute('aria-controls', 'monthly-details');
       const number = document.createElement('span'); number.textContent = String(index + 1);
-      const state = document.createElement('span'); state.className = 'calendar-status'; state.textContent = statuses.length > 1 ? statuses.map(value => ({'予定':'予', '休み':'休', '備考':'備'})[value]).join('・') : label;
+      const state = document.createElement('span'); state.className = 'calendar-status'; state.textContent = statuses.length > 1 ? statuses.map(value => ({'予定':'予', '休み':'休', '備考':'備', '行事':'行'})[value]).join('・') : label;
       state.setAttribute('aria-hidden', 'true'); button.append(number, state);
       button.addEventListener('click', () => select(index));
       button.addEventListener('keydown', event => {
@@ -97,9 +98,10 @@ if (calendarRoot && monthDetails) {
     function select(index) {
       days.forEach((day, i) => { day.hidden = i !== index; buttons[i].setAttribute('aria-pressed', String(i === index)); });
     }
-    const legend = document.createElement('p'); legend.className = 'calendar-legend'; legend.textContent = '予：予定　休：休み　備：備考　空欄：原表に記載なし'; calendarRoot.append(legend, grid); calendarRoot.hidden = false;
+    const legend = document.createElement('p'); legend.className = 'calendar-legend'; legend.textContent = '予：予定　休：休み　行：行事　備：備考　空欄：原表に記載なし'; calendarRoot.append(legend, grid); calendarRoot.hidden = false;
     monthDetails.setAttribute('aria-live', 'polite');
     monthDetails.classList.add('calendar-detail');
+    monthDetails.closest('.calendar-layout').classList.add('calendar-active');
     select(0);
   }
 }
@@ -109,7 +111,9 @@ if (contactConfirm) {
   const fields = document.querySelector('#contact-fields');
   const review = document.querySelector('#contact-review');
   const inputs = ['name', 'email', 'message'].map(name => document.querySelector('#contact-' + name));
+  inputs.forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
   contactConfirm.addEventListener('click', () => {
+    inputs.forEach(input => input.setCustomValidity(input.required && !input.value.trim() ? '空白以外の文字を入力してください。' : ''));
     if (!inputs.every(input => input.reportValidity())) return;
     ['name', 'email', 'message'].forEach((name, i) => { document.querySelector('#review-' + name).textContent = inputs[i].value; });
     fields.hidden = true; review.hidden = false; document.querySelector('#contact-back').focus();
