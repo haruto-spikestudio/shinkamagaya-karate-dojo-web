@@ -12,6 +12,19 @@ document.querySelectorAll('[data-page]').forEach(link => {
 });
 const notice = document.querySelector('#notice');
 document.querySelectorAll('.unavailable').forEach(button => button.addEventListener('click', () => notice.showModal()));
+const scheduleScroll = document.querySelector('#schedule-scroll');
+const scheduleHint = document.querySelector('#schedule-scroll-hint');
+if (scheduleScroll && scheduleHint) {
+  const updateScheduleHint = () => {
+    const canScroll = scheduleScroll.scrollWidth > scheduleScroll.clientWidth;
+    scheduleHint.hidden = !canScroll;
+    if (canScroll) scheduleScroll.setAttribute('aria-describedby', 'schedule-scroll-hint');
+    else scheduleScroll.removeAttribute('aria-describedby');
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(updateScheduleHint).observe(scheduleScroll);
+  else window.addEventListener('resize', updateScheduleHint);
+  updateScheduleHint();
+}
 const admissionForm = document.querySelector('#admission-form');
 if (admissionForm) admissionForm.addEventListener('submit', event => {
   event.preventDefault();
