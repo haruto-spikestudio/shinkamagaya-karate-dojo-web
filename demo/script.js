@@ -1,3 +1,5 @@
+// Animation is optional; without this script all content remains visible.
+document.documentElement.classList.add('motion-ready');
 const pages = {
   about: 'about.html',
   event: 'event.html',
