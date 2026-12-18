@@ -64,7 +64,7 @@ const FORMSPREE_FORM_ID = '';
         document.querySelector('#contact-success-link').hidden = false;
       } else {
         status.textContent = response.status >= 400 && response.status < 500
-          ? '送信できませんでした。時間をおいて再度お試しいただくか、お電話（047-401-1641）でお問い合わせください。'
+          ? '送信できませんでした。入力内容は残っています。時間をおいて再度お試しいただくか、お電話（047-401-1641）でお問い合わせください。'
           : uncertain;
       }
     } catch (_) {
