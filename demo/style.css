@@ -303,6 +303,11 @@ body{background:#faf9f5;color:#172f48}
 }
 
 @media(max-width:359px){.intro-line-end{white-space:nowrap}}
+
+#contact-review dd{word-break:break-word} .contact-actions{display:flex;flex-wrap:wrap;gap:12px} .contact-actions button{min-height:48px} button:disabled{opacity:.55;cursor:not-allowed}
+#contact-fields .contact-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+#contact-fields .contact-consent input{display:block;flex:none;width:22px;height:22px;min-height:0;margin:4px 0 0;padding:0}
+#contact-fields .contact-gotcha{display:none}
 @media(max-width:760px){.intro-actions{flex-direction:column;align-items:stretch}.intro-copy .intro-actions .primary{width:100%}}
 
 /* 見学・体験の入口 */
@@ -314,3 +319,5 @@ body{background:#faf9f5;color:#172f48}
 .trial-entry{margin-top:24px;padding:20px;background:var(--pale)}
 .trial-entry a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;font-weight:700;color:#17415c}
 @media(max-width:760px){.trial-grid{grid-template-columns:1fr;gap:20px}.trial-phone,.intro-secondary{width:100%}.trial-location{padding:16px}}
+
+.trial-contact-link{margin:12px 0 0}.trial-contact-link a{display:inline-flex;align-items:center;min-height:44px;color:#17415c;text-decoration:underline}

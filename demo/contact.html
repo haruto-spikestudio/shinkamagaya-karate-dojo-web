@@ -23,9 +23,23 @@
     <a data-page="access" href="access.html">地図・関連道場</a>
   </div></nav>
 </header>
-<main><div class="page-heading"><div class="wrap"><p><a href="index.html">トップ</a>　›　お問い合わせ</p><h1>お問い合わせ</h1></div></div><div class="wrap page-content"><section class="content-section"><p class="form-notice">デザイン確認用デモです。受付先には接続していません。入力内容は送信・保存されません。</p><div id="contact-demo"><fieldset id="contact-fields"><legend>お問い合わせ内容</legend><label>お名前（必須）<input id="contact-name" type="text" required autocomplete="name"></label><label>メールアドレス（必須）<input id="contact-email" type="email" required autocomplete="email"></label><label>お問い合わせ内容（必須）<textarea id="contact-message" rows="6" required></textarea></label><button type="button" id="contact-confirm" class="primary">入力内容を確認</button></fieldset><section id="contact-review" hidden aria-live="polite"><h2>入力内容の確認</h2><p>受付は未接続です。送信・保存は行われません。</p><dl><dt>お名前</dt><dd id="review-name"></dd><dt>メールアドレス</dt><dd id="review-email"></dd><dt>お問い合わせ内容</dt><dd id="review-message"></dd></dl><button type="button" id="contact-back">入力画面へ戻る</button></section></div></section></div></main>
+<main><div class="page-heading"><div class="wrap"><p><a href="index.html">トップ</a>　›　お問い合わせ</p><h1>お問い合わせ</h1></div></div>
+<div class="wrap page-content"><section class="content-section">
+<p id="contact-availability" class="form-notice">フォームを利用できません。JavaScript が無効か、フォームのプログラムを読み込めませんでした。入力内容は送信・保存されません。</p>
+<p>お名前・メールアドレス・お問い合わせ内容を、お問い合わせへの対応のために利用します。受付設定後は Formspree（米国でホスティング）で取り扱います。<a href="privacy.html">プライバシーポリシー案（道場確認待ち）</a></p>
+<div id="contact-demo"><fieldset id="contact-fields" disabled><legend>お問い合わせ内容</legend>
+<label class="contact-consent"><input id="contact-consent" type="checkbox" required> フォームの入力内容が米国でホスティングされる Formspree に送られることに同意します（必須）</label>
+<label>お名前（必須）<input id="contact-name" type="text" required autocomplete="name"></label>
+<label>メールアドレス（必須）<input id="contact-email" type="email" required autocomplete="email"></label>
+<label>お問い合わせ内容（必須）<textarea id="contact-message" rows="6" required></textarea></label>
+<input type="text" id="contact-gotcha" name="_gotcha" class="contact-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="button" id="contact-confirm" class="primary">入力内容を確認</button></fieldset>
+<section id="contact-review" hidden><h2 id="review-heading" tabindex="-1">入力内容の確認</h2><dl><dt>お名前</dt><dd id="review-name"></dd><dt>メールアドレス</dt><dd id="review-email"></dd><dt>お問い合わせ内容</dt><dd id="review-message"></dd></dl>
+<p id="contact-instruction"></p><p id="contact-status" role="status" aria-live="polite"></p><p id="contact-success-link" hidden><a href="index.html">トップへ戻る</a></p><div class="contact-actions"><button type="button" id="contact-back">入力画面へ戻る</button> <button type="button" id="contact-send" class="primary" disabled>送信する</button></div></section></div>
+</section></div></main>
 <footer><div class="wrap footer-inner"><div><p class="footer-small">日本空手道 濤空会 新鎌ヶ谷支部</p><p class="footer-brand">新鎌ヶ谷空手道場</p></div><div class="footer-links"><a href="index.html">トップ</a><a data-page="about" href="about.html">道場について</a><a data-page="event" href="event.html">稽古・行事</a><a data-page="result" href="result.html">大会記録</a><a data-page="admission" href="admission.html">入会案内</a><a data-page="access" href="access.html">地図・関連道場</a><a href="contact.html">お問い合わせ</a></div></div><div class="wrap copyright">Copyright © 2010- ShinkamagayaKarateDojo All Rights Reserved.</div></footer>
 <dialog id="notice"><div class="dialog-content"><h2>デザイン確認用デモ</h2><p>このデモでは、リンク先を接続していません。</p><form method="dialog"><button class="primary">閉じる</button></form></div></dialog>
 <script src="script.js"></script>
+<script src="contact.js"></script>
 </body>
 </html>
