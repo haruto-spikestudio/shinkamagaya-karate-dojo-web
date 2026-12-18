@@ -303,3 +303,14 @@ body{background:#faf9f5;color:#172f48}
 }
 
 @media(max-width:359px){.intro-line-end{white-space:nowrap}}
+@media(max-width:760px){.intro-actions{flex-direction:column;align-items:stretch}.intro-copy .intro-actions .primary{width:100%}}
+
+/* 見学・体験の入口 */
+.trial-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.trial-phone{min-height:48px;justify-content:center;white-space:nowrap}
+.trial-location{padding:20px;background:var(--pale)}
+.trial-location a,.intro-secondary{text-decoration:underline;font-weight:700;color:#17415c}
+.intro-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1px solid #617287}
+.trial-entry{margin-top:24px;padding:20px;background:var(--pale)}
+.trial-entry a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;font-weight:700;color:#17415c}
+@media(max-width:760px){.trial-grid{grid-template-columns:1fr;gap:20px}.trial-phone,.intro-secondary{width:100%}.trial-location{padding:16px}}
