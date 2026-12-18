@@ -314,3 +314,30 @@ body{background:#faf9f5;color:#172f48}
 .trial-entry{margin-top:24px;padding:20px;background:var(--pale)}
 .trial-entry a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;font-weight:700;color:#17415c}
 @media(max-width:760px){.trial-grid{grid-template-columns:1fr;gap:20px}.trial-phone,.intro-secondary{width:100%}.trial-location{padding:16px}}
+
+/* Issue 14: restrained decoration, with text kept on a solid ground. */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("assets/seigaiha.svg") repeat;opacity:.14;mask-image:linear-gradient(to right,transparent 38%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 38%,#000 100%)}
+.hero-bottom span{background:#f2f0e8;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.photo-strip{height:200px;overflow:hidden}
+.photo-strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 65%;filter:saturate(70%)}
+.icon{width:22px;height:22px;flex:none}
+.link-grid a{gap:12px}
+.link-grid a>.icon:first-child{color:#205b78}
+.link-grid a>span{flex:1}
+.link-grid a>.icon:last-child{color:#205b78}
+.trial-phone{gap:10px}
+.intro-copy .admission-cta{background:#17365e;white-space:nowrap;gap:12px}
+@media(min-width:761px){.intro-actions{flex-wrap:wrap}.intro-copy .intro-actions .primary{flex:0 0 auto}}
+@media(max-width:760px){.hero-bottom span{display:table;max-width:100%}.photo-strip{height:120px}.link-grid{grid-template-columns:1fr}.intro-copy .admission-cta{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes intro-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ .hero-bottom span:first-child{animation:intro-arrive .6s ease both}
+ .hero-bottom span:last-child{animation:intro-arrive .6s ease .08s both}
+ .intro-heading .intro-kicker,.intro-heading h1,.intro-heading .note{animation:intro-arrive .6s ease .12s both}
+ .intro-copy p{animation:intro-arrive .6s ease .2s both}
+}
+.brand{gap:12px}
+.brand-icon{width:44px;height:44px;flex:none;filter:invert(1)}
+@media(max-width:760px){.brand{gap:5px}.brand-icon{width:38px;height:38px}}
+@media(max-width:420px){.brand-icon{width:34px;height:34px}}
