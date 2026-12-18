@@ -57,7 +57,7 @@ if (weekScroll) {
 const admissionForm = document.querySelector('#admission-form');
 if (admissionForm) admissionForm.addEventListener('submit', event => {
   event.preventDefault();
-  notice.querySelector('p').textContent = 'このデモでは、申し込みを送信できません。';
+  notice.querySelector('p').textContent = 'このフォームからは、申し込みを送信できません。';
   notice.showModal();
 });
 
