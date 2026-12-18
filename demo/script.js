@@ -1,5 +1,3 @@
-// Start optional motion only before the first frame and within the initial 100 ms.
-if (window.dojoMotionDeadline && performance.now() < window.dojoMotionDeadline) document.documentElement.classList.add('motion-ready');
 const pages = {
   about: 'about.html',
   event: 'event.html',
