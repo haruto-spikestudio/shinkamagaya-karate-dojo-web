@@ -174,18 +174,3 @@ if (calendarRoot && monthDetails) {
     select(0);
   }
 }
-
-const contactConfirm = document.querySelector('#contact-confirm');
-if (contactConfirm) {
-  const fields = document.querySelector('#contact-fields');
-  const review = document.querySelector('#contact-review');
-  const inputs = ['name', 'email', 'message'].map(name => document.querySelector('#contact-' + name));
-  inputs.forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
-  contactConfirm.addEventListener('click', () => {
-    inputs.forEach(input => input.setCustomValidity(input.required && !input.value.trim() ? '空白以外の文字を入力してください。' : ''));
-    if (!inputs.every(input => input.reportValidity())) return;
-    ['name', 'email', 'message'].forEach((name, i) => { document.querySelector('#review-' + name).textContent = inputs[i].value; });
-    fields.hidden = true; review.hidden = false; document.querySelector('#contact-back').focus();
-  });
-  document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
-}

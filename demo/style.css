@@ -303,3 +303,5 @@ body{background:#faf9f5;color:#172f48}
 }
 
 @media(max-width:359px){.intro-line-end{white-space:nowrap}}
+
+#contact-review dd{word-break:break-word} .contact-actions{display:flex;flex-wrap:wrap;gap:12px} .contact-actions button{min-height:48px} #contact-status:focus{outline:2px solid #17415c;outline-offset:3px} button:disabled{opacity:.55;cursor:not-allowed}
