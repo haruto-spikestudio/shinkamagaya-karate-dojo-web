@@ -314,3 +314,41 @@ body{background:#faf9f5;color:#172f48}
 .trial-entry{margin-top:24px;padding:20px;background:var(--pale)}
 .trial-entry a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;font-weight:700;color:#17415c}
 @media(max-width:760px){.trial-grid{grid-template-columns:1fr;gap:20px}.trial-phone,.intro-secondary{width:100%}.trial-location{padding:16px}}
+
+/* Issue 14: restrained decoration, with text kept on a solid ground. */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("assets/seigaiha.svg") repeat;opacity:.14;mask-image:linear-gradient(to right,transparent 38%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 38%,#000 100%)}
+.hero-bottom span{background:#f2f0e8;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.photo-strip{position:relative;height:160px;overflow:hidden;background:#faf9f5}
+.photo-strip img{display:block;position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:center 65%;filter:saturate(70%) blur(2px)}
+.photo-strip::after{content:"";position:absolute;inset:0;background:rgba(247,248,246,.65);pointer-events:none}
+.icon{width:22px;height:22px;flex:none}
+.link-grid a{gap:12px}
+.link-grid a>.icon:first-child{color:#205b78}
+.link-grid a>span{flex:1}
+.link-grid a>.icon:last-child{color:#205b78}
+.trial-phone{gap:10px}
+.intro-copy .admission-cta{white-space:nowrap;gap:12px}
+@media(min-width:761px){.intro-actions{flex-wrap:wrap}.intro-copy .intro-actions .primary{flex:0 0 auto}}
+@media(max-width:760px){.hero-bottom span{display:table;max-width:100%}.photo-strip{height:96px}.link-grid{grid-template-columns:1fr}.intro-copy .admission-cta{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes intro-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ .motion-ready .hero-bottom span:first-child{animation:intro-arrive .6s ease both}
+ .motion-ready .hero-bottom span:last-child{animation:intro-arrive .6s ease .08s both}
+ .motion-ready .intro-heading .intro-kicker,.motion-ready .intro-heading h1,.motion-ready .intro-heading .note{animation:intro-arrive .6s ease .12s both}
+ .motion-ready .intro-copy>p:first-child,
+ .motion-ready .page-content>section:first-of-type>h2+p:not(.result-years),
+ .motion-ready .page-content>section:first-of-type>h2+h3+p,
+ .motion-ready .trial-grid>div:first-child>p:first-child,
+ .motion-ready .page-content>section:first-of-type>p.form-notice{animation:intro-arrive .6s ease .2s both}
+ .motion-ready .page-heading h1{animation:intro-arrive .6s ease .08s both}
+ .motion-ready .page-content>section:first-of-type>h2:first-child{animation:intro-arrive .6s ease .12s both}
+}
+.brand{gap:10px}
+.brand-icon{width:40px;height:40px;flex:none;filter:invert(1)}
+@media(max-width:359px){.brand strong{font-size:12px}}
+
+/* Vermilion accents are limited to the existing kicker and section rules. */
+.intro-kicker{color:#b23a2e}
+.section-title:before,.content-section h2:before{background:#b23a2e}
+.section-nav .icon,.event-actions .icon{margin-right:6px;vertical-align:middle}
