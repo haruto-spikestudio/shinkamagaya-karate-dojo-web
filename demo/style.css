@@ -342,8 +342,9 @@ body{background:#faf9f5;color:#172f48}
  .motion-ready .trial-grid>div:first-child>p:first-child,
  .motion-ready .page-content>section:first-of-type>p.form-notice{animation:intro-arrive .6s ease .2s both}
  .motion-ready .page-heading h1{animation:intro-arrive .6s ease .08s both}
- .motion-ready .page-content>section:first-of-type>h2:first-child{animation:intro-arrive .6s ease .12s both}
+ .motion-ready .page-content>section:first-of-type>h2:first-child>.heading-text{animation:intro-arrive .6s ease .12s both}
 }
+.heading-text{display:inline-block}
 .brand{gap:10px}
 .brand-icon{width:40px;height:40px;flex:none;filter:invert(1)}
 @media(max-width:359px){.brand strong{font-size:12px}}
@@ -352,3 +353,19 @@ body{background:#faf9f5;color:#172f48}
 .intro-kicker{color:#b23a2e}
 .section-title:before,.content-section h2:before{background:#b23a2e}
 .section-nav .icon,.event-actions .icon{margin-right:6px;vertical-align:middle}
+
+/* Decorative bands remain separate from text and controls. */
+.hero-pattern{height:48px}
+footer{position:relative}
+footer::before{content:"";display:block;height:24px;margin:-55px 0 31px;background:url("assets/seigaiha.svg") repeat;opacity:.18;pointer-events:none}
+@media(max-width:760px){.hero-pattern{height:32px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes section-rule-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+ .section-title.rule-pending::before,.content-section h2.rule-pending::before{transform:scaleY(0);transform-origin:center top}
+ .section-title.rule-draw::before,.content-section h2.rule-draw::before{transform-origin:center top;animation:section-rule-draw .4s ease-out both}
+}
+@media(max-width:319px){#schedule h2{padding-right:0}.weekly-jump{position:static}}
+@media print{
+ .section-title::before,.content-section h2::before{box-sizing:border-box;background:none;border-left:5px solid #b23a2e;transform:none!important;animation:none!important}
+ .content-section h2::before{border-left-width:7px}
+}

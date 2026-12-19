@@ -5,6 +5,7 @@ const pages = {
   admission: 'admission.html',
   access: 'access.html'
 };
+
 document.querySelectorAll('[data-page]').forEach(link => {
   link.href = pages[link.dataset.page];
   const current = location.pathname.split('/').pop();
@@ -188,4 +189,50 @@ if (contactConfirm) {
     fields.hidden = true; review.hidden = false; document.querySelector('#contact-back').focus();
   });
   document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
+}
+
+// Only prepare rules not already seen while the external script was loading.
+const rulePrep = window.__sectionRulePrep;
+if (rulePrep) {
+  rulePrep.mark();
+  rulePrep.stop();
+}
+if (rulePrep && document.documentElement.classList.contains('motion-ready') && 'IntersectionObserver' in window && typeof window.matchMedia === 'function') {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (motion.matches) {
+    const prepared = [];
+    let observer;
+    try {
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const heading = entry.target;
+          observer.unobserve(heading);
+          heading.classList.remove('rule-pending');
+          if (!motion.matches) return;
+          const finish = event => {
+            if (event.target !== heading || event.pseudoElement !== '::before' || event.animationName !== 'section-rule-draw') return;
+            heading.classList.remove('rule-draw');
+            heading.removeEventListener('animationend', finish);
+            heading.removeEventListener('animationcancel', finish);
+          };
+          heading.addEventListener('animationend', finish);
+          heading.addEventListener('animationcancel', finish);
+          heading.classList.add('rule-draw');
+        });
+      });
+      document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => {
+        const rect = heading.getBoundingClientRect();
+        if (!heading.getClientRects().length) return;
+        const visible = rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+        if (visible || rulePrep.seen.has(heading)) return;
+        heading.classList.add('rule-pending');
+        prepared.push(heading);
+        observer.observe(heading);
+      });
+    } catch (error) {
+      if (observer) observer.disconnect();
+      prepared.forEach(heading => heading.classList.remove('rule-pending'));
+    }
+  }
 }

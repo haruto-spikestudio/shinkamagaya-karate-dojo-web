@@ -5,7 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>お問い合わせ｜新鎌ヶ谷空手道場</title>
 <script>document.documentElement.classList.add('motion-ready');</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script>
+// Remember headings already seen before the external script is ready.
+if ('IntersectionObserver' in window && typeof window.matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const seen = new WeakSet();
+  const mark = () => document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => {
+    const rect = heading.getBoundingClientRect();
+    if (heading.getClientRects().length && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth) seen.add(heading);
+  });
+  let frame;
+  const track = () => { mark(); frame = requestAnimationFrame(track); };
+  frame = requestAnimationFrame(track);
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', mark);
+    window.removeEventListener('resize', mark);
+    window.removeEventListener('load', stop);
+    delete window.__sectionRulePrep;
+  };
+  window.__sectionRulePrep = { seen, mark, stop };
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark, { passive: true });
+  window.addEventListener('load', stop, { once: true });
+}
+</script>
 </head>
 <body>
 <header class="header">
