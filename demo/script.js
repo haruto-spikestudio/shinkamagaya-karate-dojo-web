@@ -200,7 +200,7 @@ if ('IntersectionObserver' in window && typeof window.matchMedia === 'function' 
       observer.unobserve(entry.target);
     });
   });
-  document.querySelectorAll('.section-title, .content-section h2').forEach(heading => observer.observe(heading));
+  document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => observer.observe(heading));
 }
 
 // Opening motion is enabled only after this script and required browser features are available.
