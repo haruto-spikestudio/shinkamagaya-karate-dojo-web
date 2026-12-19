@@ -365,3 +365,7 @@ footer::before{content:"";display:block;height:24px;margin:-55px 0 31px;backgrou
  .section-title.rule-draw::before,.content-section h2.rule-draw::before{transform-origin:center top;animation:section-rule-draw .4s ease-out both}
 }
 @media(max-width:319px){#schedule h2{padding-right:0}.weekly-jump{position:static}}
+@media print{
+ .section-title::before,.content-section h2::before{box-sizing:border-box;background:none;border-left:5px solid #b23a2e;transform:none!important;animation:none!important}
+ .content-section h2::before{border-left-width:7px}
+}
