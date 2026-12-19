@@ -352,3 +352,13 @@ body{background:#faf9f5;color:#172f48}
 .intro-kicker{color:#b23a2e}
 .section-title:before,.content-section h2:before{background:#b23a2e}
 .section-nav .icon,.event-actions .icon{margin-right:6px;vertical-align:middle}
+
+/* Decorative bands remain separate from text and controls. */
+.hero-pattern{height:48px}
+footer{position:relative}
+footer::before{content:"";display:block;height:24px;margin:-55px 0 31px;background:url("assets/seigaiha.svg") repeat;opacity:.18;pointer-events:none}
+@media(max-width:760px){.hero-pattern{height:32px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes section-rule-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ .section-title.rule-draw::before,.content-section h2.rule-draw::before{transform-origin:left center;animation:section-rule-draw .4s ease-out both}
+}

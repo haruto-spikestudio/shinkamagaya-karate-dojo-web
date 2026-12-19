@@ -5,6 +5,7 @@ const pages = {
   admission: 'admission.html',
   access: 'access.html'
 };
+
 document.querySelectorAll('[data-page]').forEach(link => {
   link.href = pages[link.dataset.page];
   const current = location.pathname.split('/').pop();
@@ -188,4 +189,16 @@ if (contactConfirm) {
     fields.hidden = true; review.hidden = false; document.querySelector('#contact-back').focus();
   });
   document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
+}
+
+// Start with visible rules; animate each only after the observer is available.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('rule-draw');
+      observer.unobserve(entry.target);
+    });
+  });
+  document.querySelectorAll('.section-title, .content-section h2').forEach(heading => observer.observe(heading));
 }
