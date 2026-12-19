@@ -202,8 +202,3 @@ if ('IntersectionObserver' in window && typeof window.matchMedia === 'function' 
   });
   document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => observer.observe(heading));
 }
-
-// Opening motion is enabled only after this script and required browser features are available.
-if ('IntersectionObserver' in window && typeof window.matchMedia === 'function') {
-  document.documentElement.classList.add('motion-ready');
-}
