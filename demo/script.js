@@ -191,14 +191,43 @@ if (contactConfirm) {
   document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
 }
 
-// Start with visible rules; animate each only after the observer is available.
-if ('IntersectionObserver' in window && typeof window.matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('rule-draw');
-      observer.unobserve(entry.target);
-    });
-  });
-  document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => observer.observe(heading));
+// Only prepare rules still outside the viewport; visible rules never rewind.
+if (document.documentElement.classList.contains('motion-ready') && 'IntersectionObserver' in window && typeof window.matchMedia === 'function') {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (motion.matches) {
+    const prepared = [];
+    let observer;
+    try {
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const heading = entry.target;
+          observer.unobserve(heading);
+          heading.classList.remove('rule-pending');
+          if (!motion.matches) return;
+          const finish = event => {
+            if (event.target !== heading || event.pseudoElement !== '::before' || event.animationName !== 'section-rule-draw') return;
+            heading.classList.remove('rule-draw');
+            heading.removeEventListener('animationend', finish);
+            heading.removeEventListener('animationcancel', finish);
+          };
+          heading.addEventListener('animationend', finish);
+          heading.addEventListener('animationcancel', finish);
+          heading.classList.add('rule-draw');
+        });
+      });
+      document.querySelectorAll('.section-title, .content-section > h2').forEach(heading => {
+        const rect = heading.getBoundingClientRect();
+        if (!heading.getClientRects().length) return;
+        const visible = rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+        if (visible) return;
+        heading.classList.add('rule-pending');
+        prepared.push(heading);
+        observer.observe(heading);
+      });
+    } catch (error) {
+      if (observer) observer.disconnect();
+      prepared.forEach(heading => heading.classList.remove('rule-pending'));
+    }
+  }
 }

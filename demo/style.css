@@ -360,6 +360,8 @@ footer{position:relative}
 footer::before{content:"";display:block;height:24px;margin:-55px 0 31px;background:url("assets/seigaiha.svg") repeat;opacity:.18;pointer-events:none}
 @media(max-width:760px){.hero-pattern{height:32px}}
 @media(prefers-reduced-motion:no-preference){
- @keyframes section-rule-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
- .section-title.rule-draw::before,.content-section h2.rule-draw::before{transform-origin:left center;animation:section-rule-draw .4s ease-out both}
+ @keyframes section-rule-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+ .section-title.rule-pending::before,.content-section h2.rule-pending::before{transform:scaleY(0);transform-origin:center top}
+ .section-title.rule-draw::before,.content-section h2.rule-draw::before{transform-origin:center top;animation:section-rule-draw .4s ease-out both}
 }
+@media(max-width:319px){#schedule h2{padding-right:0}.weekly-jump{position:static}}
