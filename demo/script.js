@@ -191,8 +191,13 @@ if (contactConfirm) {
   document.querySelector('#contact-back').addEventListener('click', () => { review.hidden = true; fields.hidden = false; contactConfirm.focus(); });
 }
 
-// Only prepare rules still outside the viewport; visible rules never rewind.
-if (document.documentElement.classList.contains('motion-ready') && 'IntersectionObserver' in window && typeof window.matchMedia === 'function') {
+// Only prepare rules not already seen while the external script was loading.
+const rulePrep = window.__sectionRulePrep;
+if (rulePrep) {
+  rulePrep.mark();
+  rulePrep.stop();
+}
+if (rulePrep && document.documentElement.classList.contains('motion-ready') && 'IntersectionObserver' in window && typeof window.matchMedia === 'function') {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   if (motion.matches) {
     const prepared = [];
@@ -220,7 +225,7 @@ if (document.documentElement.classList.contains('motion-ready') && 'Intersection
         const rect = heading.getBoundingClientRect();
         if (!heading.getClientRects().length) return;
         const visible = rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
-        if (visible) return;
+        if (visible || rulePrep.seen.has(heading)) return;
         heading.classList.add('rule-pending');
         prepared.push(heading);
         observer.observe(heading);
