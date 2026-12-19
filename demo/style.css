@@ -342,8 +342,9 @@ body{background:#faf9f5;color:#172f48}
  .motion-ready .trial-grid>div:first-child>p:first-child,
  .motion-ready .page-content>section:first-of-type>p.form-notice{animation:intro-arrive .6s ease .2s both}
  .motion-ready .page-heading h1{animation:intro-arrive .6s ease .08s both}
- .motion-ready .page-content>section:first-of-type>h2:first-child{animation:intro-arrive .6s ease .12s both}
+ .motion-ready .page-content>section:first-of-type>h2:first-child>.heading-text{animation:intro-arrive .6s ease .12s both}
 }
+.heading-text{display:inline-block}
 .brand{gap:10px}
 .brand-icon{width:40px;height:40px;flex:none;filter:invert(1)}
 @media(max-width:359px){.brand strong{font-size:12px}}
